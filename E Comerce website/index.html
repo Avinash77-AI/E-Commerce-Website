@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>E-Commerce Portal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar">
+        <h1 class="logo">MyShop</h1>
+        <ul>
+            <li onclick="showPage('home')">Home</li>
+            <li onclick="showPage('products')">Products</li>
+            <li onclick="showPage('about')">About Us</li>
+            <li onclick="showPage('contact')">Contact Us</li>
+        </ul>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="page">
+        <h2>Welcome to MyShop</h2>
+        <p>Your trusted online shopping platform.</p>
+
+        <button onclick="showPage('register')">Register</button>
+        <button onclick="showPage('login')">Login</button>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="register" class="page hidden">
+        <h2>User Registration</h2>
+        <form id="registerForm">
+            <input type="text" id="regName" placeholder="Enter Full Name" required />
+            <input type="email" id="regEmail" placeholder="Enter Email" required />
+            <input type="password" id="regPassword" placeholder="Enter Password" required />
+            <button type="submit">Register</button>
+        </form>
+        <p id="regMsg"></p>
+    </section>
+
+    <!-- Login Form -->
+    <section id="login" class="page hidden">
+        <h2>User Login</h2>
+        <form id="loginForm">
+            <input type="email" id="logEmail" placeholder="Enter Email" required />
+            <input type="password" id="logPassword" placeholder="Enter Password" required />
+            <button type="submit">Login</button>
+        </form>
+        <p id="logMsg"></p>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="page hidden">
+        <h2>Products</h2>
+        <div class="product">
+            <h3>Smart Watch</h3>
+            <button onclick="addWishlist('Smart Watch')">Add to Wishlist</button>
+            <button onclick="addOrder('Smart Watch')">Place Order</button>
+        </div>
+
+        <div class="product">
+            <h3>Bluetooth Speaker</h3>
+            <button onclick="addWishlist('Bluetooth Speaker')">Add to Wishlist</button>
+            <button onclick="addOrder('Bluetooth Speaker')">Place Order</button>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section id="orders" class="page hidden">
+        <h2>Your Orders</h2>
+        <ul id="orderList"></ul>
+    </section>
+
+    <!-- Wishlist Section -->
+    <section id="wishlist" class="page hidden">
+        <h2>Your Wishlist</h2>
+        <ul id="wishlistList"></ul>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="page hidden">
+        <h2>Comments & Reviews</h2>
+        <textarea id="reviewText" placeholder="Write a review"></textarea>
+        <button onclick="addReview()">Submit</button>
+        <ul id="reviewList"></ul>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="page hidden">
+        <h2>Customer Care</h2>
+        <textarea id="msgText" placeholder="Write your issue"></textarea>
+        <button onclick="sendMessage()">Send</button>
+        <p id="msgStatus"></p>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="page hidden">
+        <h2>About Us</h2>
+        <p>We provide quality online shopping services with fast delivery.</p>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
